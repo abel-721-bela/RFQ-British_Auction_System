@@ -38,7 +38,7 @@ async def lifespan(_app: FastAPI):
             await task
 
 
-app = FastAPI(title="RFQ British Auction")
+app = FastAPI(title="RFQ British Auction", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in CORS_ORIGINS if origin.strip()],
